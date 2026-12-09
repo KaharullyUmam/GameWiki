@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Maps Catalog</title>
+    <!-- CSS Khusus Map -->
+    <link rel="stylesheet" href="../css/map.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">VALORANT <small>WIKI</small></div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="agent.html">Agents</a>
+            <a href="weapon.html">Weapons</a>
+            <a href="map.html" class="active">Maps</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">MAP LOCATIONS</h1>
+        <!-- Wadah Grid Map -->
+        <div class="map-grid" id="mapGrid"></div>
+    </div>
+
+    <!-- Script Database Terpusat -->
+    <script src="../js/data.js"></script>
+
+    <!-- Script Internal Logika Map -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('mapGrid');
+            if (!grid) return;
+
+            // Ambil array maps dari valorantData
+            valorantData.maps.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'map-card';
+                card.innerHTML = `
+                    <img src="${m.image}" alt="${m.name}" class="map-img" onerror="this.src='../assets/images/valorant/logo.png'">
+                    <div class="map-info">
+                        <span class="map-location">${m.location}</span>
+                        <h3 class="map-name">${m.name}</h3>
+                        <p class="map-desc">${m.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Maps Catalog</title>
+    <!-- CSS Khusus Map -->
+    <link rel="stylesheet" href="../css/map.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">VALORANT <small>WIKI</small></div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="agent.html">Agents</a>
+            <a href="weapon.html">Weapons</a>
+            <a href="map.html" class="active">Maps</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">MAP LOCATIONS</h1>
+        <!-- Wadah Grid Map -->
+        <div class="map-grid" id="mapGrid"></div>
+    </div>
+
+    <!-- Script Database Terpusat -->
+    <script src="../js/data.js"></script>
+
+    <!-- Script Internal Logika Map -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('mapGrid');
+            if (!grid) return;
+
+            // Ambil array maps dari valorantData
+            valorantData.maps.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'map-card';
+                card.innerHTML = `
+                    <img src="${m.image}" alt="${m.name}" class="map-img" onerror="this.src='../assets/images/valorant/logo.png'">
+                    <div class="map-info">
+                        <span class="map-location">${m.location}</span>
+                        <h3 class="map-name">${m.name}</h3>
+                        <p class="map-desc">${m.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

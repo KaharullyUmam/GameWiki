@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Weapons Catalog</title>
+    <!-- CSS Khusus Senjata -->
+    <link rel="stylesheet" href="../css/weapon.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">VALORANT <small>WIKI</small></div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="agent.html">Agents</a>
+            <a href="weapon.html" class="active">Weapons</a>
+            <a href="map.html">Maps</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">ARSENAL &amp; WEAPONS</h1>
+        <!-- Wadah Grid Senjata -->
+        <div class="weapon-grid" id="weaponGrid"></div>
+    </div>
+
+    <!-- Script Database Terpusat -->
+    <script src="../js/data.js"></script>
+    
+    <!-- Script Internal Logika Weapon -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('weaponGrid');
+            if (!grid) return;
+
+            // Ambil array weapons dari valorantData
+            valorantData.weapons.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'weapon-card';
+                card.innerHTML = `
+                    <img src="${w.image}" alt="${w.name}" class="weapon-img" onerror="this.src='../assets/images/valorant/logo.png'">
+                    <div class="weapon-info">
+                        <span class="weapon-type">${w.type}</span>
+                        <h3 class="weapon-name">${w.name}</h3>
+                        <div class="weapon-stats">${w.cost} &bull; ${w.fireRate}</div>
+                        <p class="weapon-desc">${w.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

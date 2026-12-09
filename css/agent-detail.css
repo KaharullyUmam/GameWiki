@@ -1,0 +1,547 @@
+
+:root {
+  --bg: #080d16;
+  --bg-soft: #0e1725;
+  --panel: #111d2d;
+  --panel-2: #162438;
+  --accent: #ff4655;
+  --accent-soft: rgba(255, 70, 85, 0.14);
+  --accent-glow: rgba(255, 70, 85, 0.35);
+  --text: #f4f6fa;
+  --muted: #9ba9bb;
+  --line: rgba(180, 198, 220, 0.13);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+
+  /* Variabel Pemetaan Kompatibilitas Modul Profil */
+  --bg-dark: var(--bg);
+  --bg-card: rgba(17, 29, 45, 0.88);
+  --red-val: var(--accent);
+  --red-glow: var(--accent-glow);
+  --text-white: var(--text);
+  --text-muted: var(--muted);
+  --border-line: var(--line);
+}
+
+/* Fix: Mengganti '-' menjadi '*' (Universal Selector) */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 70, 85, 0.10), transparent 32rem),
+    radial-gradient(ellipse at 90% 20%, rgba(44, 104, 153, 0.12), transparent 34rem),
+    var(--bg);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a { 
+  color: inherit; 
+  text-decoration: none; 
+}
+
+button, input, textarea { 
+  font: inherit; 
+}
+
+::selection { 
+  color: #fff; 
+  background: var(--accent); 
+}
+
+:focus-visible { 
+  outline: 2px solid #ff7782; 
+  outline-offset: 3px; 
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(18px, 5vw, 72px);
+  background: rgba(7, 12, 21, 0.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.brand, .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 1.28rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+}
+
+.brand small, .brand-logo small { 
+  color: var(--muted); 
+  font-size: 0.68rem; 
+  letter-spacing: 0.12em; 
+}
+
+.logo-img { 
+  height: 32px; 
+  width: auto; 
+  object-fit: contain; 
+}
+
+.nav-links { 
+  display: flex; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+}
+
+.nav-links a, .back-btn {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+}
+
+.nav-links a:hover, 
+.nav-links a.active, 
+.back-btn:hover {
+  color: #fff;
+  background: var(--accent-soft);
+}
+
+/* --- LAYOUT WRAPPERS & WATERMARK --- */
+.container, .detail-wrapper { 
+  width: min(1160px, calc(100% - 40px)); 
+  margin: 52px auto; 
+}
+
+.detail-wrapper { 
+  position: relative; 
+  z-index: 1; 
+}
+
+.bg-watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.018);
+  font-size: 24vw;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tactical-breadcrumb { 
+  margin-bottom: 25px; 
+  color: #ff7782; 
+  font-size: 0.75rem; 
+  font-weight: 900; 
+  letter-spacing: 0.15em; 
+}
+
+.tactical-breadcrumb .active { 
+  color: var(--text); 
+}
+
+/* --- DETAIL LAYOUT (SHOWCASE KIRI, INFORMASI KANAN) --- */
+.detail-layout { 
+  display: grid; 
+  grid-template-columns: minmax(260px, 350px) minmax(0, 1fr); 
+  gap: 38px; 
+  align-items: start; 
+}
+
+.hero-showcase { 
+  position: sticky; 
+  top: 105px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+}
+
+.hero-glow-aura { 
+  position: absolute; 
+  top: 12%; 
+  width: 260px; 
+  height: 260px; 
+  border-radius: 50%; 
+  background: radial-gradient(circle, var(--red-glow), transparent 70%); 
+}
+
+.hero-render { 
+  position: relative; 
+  z-index: 1; 
+  display: block; 
+  width: 100%; 
+  max-height: 480px; 
+  object-fit: contain; 
+  object-position: bottom; 
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55)); 
+}
+
+.quick-chips { 
+  position: relative; 
+  z-index: 1; 
+  display: grid; 
+  grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  gap: 9px; 
+  width: 100%; 
+  margin-top: 15px; 
+}
+
+.chip { 
+  padding: 12px 7px; 
+  border: 1px solid var(--line); 
+  border-radius: 10px; 
+  background: rgba(17, 29, 45, 0.9); 
+  text-align: center; 
+}
+
+.chip-label { 
+  display: block; 
+  color: var(--muted); 
+  font-size: 0.63rem; 
+  font-weight: 800; 
+  letter-spacing: 0.1em; 
+}
+
+.chip strong { 
+  color: #ff7782; 
+  font-size: 0.95rem; 
+}
+
+/* --- TITLE & GLASS CARDS --- */
+.title-header { 
+  margin-bottom: 22px; 
+}
+
+.role-badge-slanted { 
+  display: inline-block; 
+  padding: 5px 12px; 
+  border-radius: 6px; 
+  background: var(--accent); 
+  color: #fff; 
+  font-size: 0.72rem; 
+  font-weight: 900; 
+  letter-spacing: 0.08em; 
+}
+
+.agent-title-name { 
+  margin-top: 9px; 
+  font-size: clamp(2.8rem, 6vw, 4.4rem); 
+  line-height: 0.98; 
+  font-weight: 950; 
+  letter-spacing: 0.035em; 
+  text-transform: uppercase; 
+}
+
+.focus-subtitle { 
+  margin-top: 9px; 
+  color: var(--muted); 
+  font-size: 0.95rem; 
+}
+
+.glass-card, 
+.ability-tactical-card, 
+.discussion-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(20, 34, 52, 0.95), rgba(13, 23, 37, 0.96));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.glass-card { 
+  margin-bottom: 19px; 
+  padding: 23px; 
+}
+
+.card-head-title { 
+  margin-bottom: 10px; 
+  color: #ff7782; 
+  font-size: 1.12rem; 
+  font-weight: 900; 
+  letter-spacing: 0.045em; 
+}
+
+.bio-paragraph { 
+  color: #dce3ed; 
+  font-size: 0.92rem; 
+  line-height: 1.85; 
+  white-space: pre-line; 
+}
+
+.card-sub-desc { 
+  margin-bottom: 18px; 
+  color: var(--muted); 
+  font-size: 0.82rem; 
+}
+
+/* --- PROGRESS BARS GAMEPLAY RATING --- */
+.bars-container { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 15px; 
+}
+
+.bar-item { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 7px; 
+}
+
+.bar-header { 
+  display: flex; 
+  justify-content: space-between; 
+  gap: 10px; 
+  font-size: 0.8rem; 
+}
+
+.bar-header span { 
+  color: var(--muted); 
+  font-weight: 700; 
+  letter-spacing: 0.04em; 
+}
+
+.bar-header strong { 
+  color: #ff7782; 
+}
+
+.bar-track { 
+  width: 100%; 
+  height: 8px; 
+  overflow: hidden; 
+  border-radius: 99px; 
+  background: rgba(255, 255, 255, 0.09); 
+}
+
+.bar-fill { 
+  height: 100%; 
+  width: 0; 
+  border-radius: 99px; 
+  background: linear-gradient(90deg, #c92e40, var(--accent), #ff8790); 
+  box-shadow: 0 0 12px rgba(255, 70, 85, 0.35); 
+  transition: width 0.5s ease; 
+}
+
+/* --- ABILITIES GRID LAYOUT --- */
+.abilities-grid-layout { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); 
+  gap: 13px; 
+  margin-top: 14px; 
+}
+
+.ability-tactical-card { 
+  padding: 17px; 
+  transition: transform 0.2s ease, border-color 0.2s ease; 
+}
+
+.ability-tactical-card:hover { 
+  transform: translateY(-3px); 
+  border-color: rgba(255, 70, 85, 0.5); 
+}
+
+.ability-card-top { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 8px; 
+  margin-bottom: 10px; 
+}
+
+.ability-slot-badge { 
+  padding: 3px 8px; 
+  border-radius: 5px; 
+  background: var(--accent); 
+  color: white; 
+  font-size: 0.72rem; 
+  font-weight: 900; 
+}
+
+.ability-type { 
+  color: var(--muted); 
+  font-size: 0.65rem; 
+  font-weight: 800; 
+  letter-spacing: 0.1em; 
+}
+
+.ability-title { 
+  margin-bottom: 6px; 
+  color: #fff; 
+  font-size: 1.05rem; 
+}
+
+.ability-desc { 
+  color: var(--muted); 
+  font-size: 0.82rem; 
+  line-height: 1.65; 
+}
+
+/* --- FORM DISKUSI & KOMENTAR --- */
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 7px; 
+  margin-bottom: 15px; 
+}
+
+.form-group label { 
+  color: #dce3ed; 
+  font-size: 0.84rem; 
+  font-weight: 700; 
+}
+
+.form-group input, 
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  color: var(--text);
+  background: rgba(5, 11, 20, 0.65);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus { 
+  border-color: var(--accent); 
+  box-shadow: 0 0 0 3px rgba(255, 70, 85, 0.12); 
+}
+
+.form-group textarea { 
+  min-height: 110px; 
+  resize: vertical; 
+}
+
+.submit-btn { 
+  padding: 11px 19px; 
+  border: 0; 
+  border-radius: 8px; 
+  color: #fff; 
+  background: var(--accent); 
+  font-size: 0.8rem; 
+  font-weight: 900; 
+  letter-spacing: 0.07em; 
+  cursor: pointer; 
+  transition: transform 0.2s ease, box-shadow 0.2s ease; 
+}
+
+.submit-btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 9px 22px rgba(255, 70, 85, 0.25); 
+}
+
+.discussion-list { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+.discussion-card { 
+  padding: 15px 17px; 
+}
+
+.discussion-header { 
+  display: flex; 
+  justify-content: space-between; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+  margin-bottom: 7px; 
+}
+
+.player-nickname { 
+  color: #ff7782; 
+  font-size: 0.9rem; 
+  font-weight: 900; 
+}
+
+.post-time { 
+  color: var(--muted); 
+  font-size: 0.72rem; 
+}
+
+.player-message { 
+  color: #dce3ed; 
+  font-size: 0.88rem; 
+  line-height: 1.65; 
+  overflow-wrap: anywhere; 
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 850px) {
+  .detail-layout { 
+    grid-template-columns: 1fr; 
+    gap: 28px; 
+  }
+  .hero-showcase { 
+    position: relative; 
+    top: auto; 
+    max-width: 430px; 
+    margin: 0 auto; 
+  }
+  .hero-render { 
+    max-height: 380px; 
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar { 
+    align-items: flex-start; 
+    flex-direction: column; 
+    gap: 10px; 
+    padding: 14px 18px; 
+  }
+  .nav-links { 
+    width: 100%; 
+    gap: 4px; 
+  }
+  .nav-links a { 
+    padding: 8px 10px; 
+    font-size: 0.82rem; 
+  }
+  .container, .detail-wrapper { 
+    width: calc(100% - 28px); 
+    margin: 32px auto; 
+  }
+}
+
+@media (max-width: 520px) {
+  .glass-card { 
+    padding: 17px; 
+  }
+  .quick-chips { 
+    gap: 6px; 
+  }
+  .chip { 
+    padding: 9px 4px; 
+  }
+  .chip strong { 
+    font-size: 0.82rem; 
+  }
+  .abilities-grid-layout { 
+    grid-template-columns: 1fr; 
+  }
+}
