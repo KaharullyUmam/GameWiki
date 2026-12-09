@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Agents Catalog</title>
+    <!-- CSS Khusus Katalog Agent -->
+    <link rel="stylesheet" href="../css/agent.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="brand">VALORANT <small>WIKI</small></div>
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="agent.html" class="active">Agents</a>
+            <a href="weapon.html">Weapons</a>
+            <a href="map.html">Maps</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">SELECT AN AGENT</h1>
+
+        <!-- Baris Tombol Filter Role -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterAgents('all', event)">ALL ROLES</button>
+            <button class="filter-btn" onclick="filterAgents('duelist', event)">DUELIST</button>
+            <button class="filter-btn" onclick="filterAgents('controller', event)">CONTROLLER</button>
+            <button class="filter-btn" onclick="filterAgents('initiator', event)">INITIATOR</button>
+            <button class="filter-btn" onclick="filterAgents('sentinel', event)">SENTINEL</button>
+        </div>
+
+        <!-- Wadah Grid Kartu Agent (Di-render oleh JS dibawah) -->
+        <div class="agent-grid" id="agentGrid"></div>
+    </div>
+
+    <!-- Script Database Terpusat -->
+    <script src="../js/data.js"></script>
+
+    <!-- Script Internal Logika Halaman Agent -->
+    <script>
+        // Jalankan saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAgents('all'); // Tampilkan semua agen pertama kali
+        });
+
+        // FUNGSI 1: Membentuk (Render) Kartu Agen ke HTML Grid
+        function renderAgents(roleFilter = 'all') {
+            const grid = document.getElementById('agentGrid');
+            if (!grid) return;
+            grid.innerHTML = ''; // Bersihkan isi grid terdahulu
+
+            // Filter data dari variabel valorantData.agents di js/data.js
+            const filtered = (roleFilter === 'all')
+                ? valorantData.agents
+                : valorantData.agents.filter(agent => agent.role === roleFilter);
+
+            // Perulangan untuk membuat elemen kartu HTML
+            filtered.forEach(agent => {
+                const card = document.createElement('div');
+                card.className = 'agent-card';
+                
+                // Pindah halaman ke agent-detail.html membawa URL parameter ID (?id=jett)
+                card.onclick = () => {
+                    window.location.href = `agent-detail.html?id=${agent.id}`;
+                };
+
+                // Isi HTML Kartu
+                card.innerHTML = `
+                    <img src="${agent.image}" alt="${agent.name}" class="agent-img" onerror="this.src='../assets/images/valorant/logo.png'">
+                    <div class="agent-info">
+                        <span class="agent-role">${agent.roleName}</span>
+                        <h3 class="agent-name">${agent.name}</h3>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // FUNGSI 2: Mengatur Tombol Filter Role yang Aktif
+        function filterAgents(role, event) {
+            // Hapus status 'active' dari semua tombol
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            // Tambahkan status 'active' ke tombol yang baru diklik
+            if (event && event.target) event.target.classList.add('active');
+            // Panggil ulang fungsi render berdasarkan role pilihan
+            renderAgents(role);
+        }
+    </script>
+</body>
+</html>
